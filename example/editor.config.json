@@ -1,0 +1,6 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Dawid268/block-editor-mcp/main/schema/config.json",
+  "placeholderMarker": "SAMPLE:",
+  "allowedStores": ["test-*", "demo-*"],
+  "deniedStores": ["*-live"]
+}

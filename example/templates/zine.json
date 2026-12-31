@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Dawid268/block-editor-mcp/main/schema/template.json",
+  "name": "Zine shop",
+  "pages": {
+    "home": { "id": "z-top", "type": "section", "props": { "width": "wide" }, "children": [
+      { "id": "z-title", "type": "heading", "props": { "text": "Small zines about night trams", "level": "h1" } },
+      { "id": "z-lead", "type": "text", "props": { "text": "Folded and stapled at a kitchen table. New issue every two months." } },
+      { "id": "z-cta", "type": "button", "props": { "text": "See the latest issue", "link": "/products/issue-7", "variant": "primary" } },
+      { "id": "z-list", "type": "grid", "props": { "columns": 3 }, "children": [
+        { "id": "z-p1", "type": "product-card", "props": { "product": "issue-7" } },
+        { "id": "z-p2", "type": "product-card", "props": { "product": "issue-6" } },
+        { "id": "z-p3", "type": "product-card", "props": { "product": "issue-5" } }
+      ] }
+    ] }
+  }
+}

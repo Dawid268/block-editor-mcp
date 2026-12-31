@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Dawid268/block-editor-mcp/main/schema/registry.json",
+  "blocks": [
+    { "type": "section", "label": "Section", "accepts": "*", "minChildren": 1, "fields": [
+      { "key": "width", "label": "Width", "group": "Layout", "type": "select", "default": "wide", "options": ["narrow", "wide", "full"], "help": "Narrow keeps long texts readable. Full touches both edges of the screen." },
+      { "key": "paddingTop", "label": "Space above", "group": "Layout", "type": "number", "default": 48, "max": 160, "help": "Pixels on desktop. Phones get half of it." },
+      { "key": "paddingBottom", "label": "Space below", "group": "Layout", "type": "number", "default": 48, "max": 160, "help": "Pixels on desktop. Phones get half of it." },
+      { "key": "background", "label": "Background color", "group": "Colors", "type": "select", "default": "page", "options": ["page", "muted", "accent"], "help": "Colors come from the store theme, so contrast is always checked." },
+      { "key": "anchor", "label": "Link target", "group": "Advanced", "type": "text", "max": 40, "help": "Lets a button scroll to this section, for example #contact." }
+    ] },
+    { "type": "grid", "label": "Grid", "accepts": ["product-card", "image", "quote"], "minChildren": 2, "maxChildren": 12, "fields": [
+      { "key": "columns", "label": "Columns", "group": "Layout", "type": "number", "default": 3, "max": 4, "help": "Desktop only. Phones always show one column." },
+      { "key": "gap", "label": "Gap", "group": "Layout", "type": "select", "default": "medium", "options": ["small", "medium", "large"] }
+    ] },
+    { "type": "heading", "label": "Heading", "accepts": [], "fields": [
+      { "key": "text", "label": "Text", "group": "Content", "type": "text", "required": true, "max": 90, "help": "One sentence at most." },
+      { "key": "level", "label": "Level", "group": "Content", "type": "select", "default": "h2", "options": ["h1", "h2", "h3"], "help": "Use h1 once per page." }
+    ] },
+    { "type": "text", "label": "Text", "accepts": [], "fields": [
+      { "key": "text", "label": "Text", "group": "Content", "type": "text", "required": true, "max": 600 }
+    ] },
+    { "type": "button", "label": "Button", "accepts": [], "fields": [
+      { "key": "text", "label": "Text", "group": "Content", "type": "text", "required": true, "max": 30, "help": "Say what happens after the click." },
+      { "key": "link", "label": "Link", "group": "Content", "type": "text", "required": true },
+      { "key": "variant", "label": "Variant", "group": "Look", "type": "select", "default": "primary", "options": ["primary", "secondary", "link"], "help": "One primary button per section." }
+    ] },
+    { "type": "image", "label": "Image", "accepts": [], "fields": [
+      { "key": "src", "label": "File", "group": "Content", "type": "text", "required": true },
+      { "key": "alt", "label": "Description", "group": "Content", "type": "text", "required": true, "max": 140, "help": "Read aloud by screen readers. Describe what the picture shows." },
+      { "key": "rounded", "label": "Rounded corners", "group": "Look", "type": "boolean", "default": false }
+    ] },
+    { "type": "quote", "label": "Quote", "accepts": [], "fields": [
+      { "key": "text", "label": "Text", "group": "Content", "type": "text", "required": true, "max": 280 },
+      { "key": "author", "label": "Author", "group": "Content", "type": "text", "required": true, "max": 60 }
+    ] },
+    { "type": "product-card", "label": "Product card", "accepts": [], "fields": [
+      { "key": "product", "label": "Product", "group": "Content", "type": "text", "required": true },
+      { "key": "showPrice", "label": "Show price", "group": "Look", "type": "boolean", "default": true }
+    ] }
+  ]
+}

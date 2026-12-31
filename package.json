@@ -1,0 +1,29 @@
+{
+  "name": "block-editor-mcp",
+  "version": "1.0.0",
+  "description": "MCP server and CLI that let coding agents build pages from an editor's own blocks, with the safety rules in code.",
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Dawid268/block-editor-mcp.git" },
+  "keywords": ["mcp", "mcp-server", "claude-code", "coding-agents", "page-builder", "typescript"],
+  "author": "Dawid Pawlak",
+  "engines": { "node": ">=22.18" },
+  "bin": { "block-editor-mcp": "dist/server.js", "block-editor": "dist/cli.js" },
+  "files": ["dist", "example", "schema"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "cli": "node src/cli.ts",
+    "measure": "node scripts/measure-output.ts",
+    "schemas": "node scripts/build-schemas.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Dawid268/block-editor-mcp/main/schema/template.json",
+  "name": "Photo workshop (broken on purpose)",
+  "pages": {
+    "home": { "id": "w-top", "type": "section", "props": { "width": "huge" }, "children": [
+      { "id": "w-title", "type": "heading", "props": { "text": "SAMPLE: your main promise", "level": "h1" } },
+      { "id": "w-slider", "type": "carousel" },
+      { "id": "w-cta", "type": "button", "props": { "text": "Book a place", "color": "red" } },
+      { "id": "w-grid", "type": "grid", "children": [
+        { "id": "w-title", "type": "heading", "props": { "text": "Dates" } }
+      ] }
+    ] }
+  }
+}
