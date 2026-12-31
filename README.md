@@ -85,7 +85,7 @@ When the server is registered in Claude Code, pass the folder with `-e BLOCK_EDI
 | `describe_block section`, search "color" | 937 | 128 |
 | `outline_template zine` | 712 | 493 |
 
-These are characters, not tokens, and they say nothing about whether agents do better work.
+These are characters, not tokens.
 
 **Two agents cannot overwrite each other.** Every write names the version it started from, and a lock file lets one process in at a time. The second agent gets an error that says the store has changed. I ran 12 processes at once against one store: 7 got through, 5 were told to try again, and the version went from 1 to 8.
 
@@ -93,15 +93,20 @@ These are characters, not tokens, and they say nothing about whether agents do b
 
 **One definition for MCP and CLI.** Both read `src/tools.ts`, so a tool can be tested from a terminal. The CLI exits with 1 when a template has violations, like a linter.
 
+## Does it help?
+
+I ran Claude Haiku 5.5 on four briefs, with the server and with plain file access. Both got 25 of 25 right in the final setup, so on this small project the server does **not** improve the results. It made a run 32% cheaper on average, because agents stop reading the whole registry.
+
+The evals also caught a mistake of mine: one sentence in the server instructions made agents change a store nobody asked them to touch. Method, numbers and what they do not show: [evals/README.md](evals/README.md).
+
 ## Limits
 
 - Field types are text, number, boolean and select. There are no lists or nested objects as field values.
 - `apply_template` replaces whole pages. It does not merge changes made by hand.
-- I have not measured yet how much the tools improve an agent's success rate. That is the next step.
 
 ## Tests
 
-`npm test` runs 22 tests, including a real MCP client over stdio, the HTTP target against a local server, version conflicts, and checks that a refusal, a dry run and an invalid template leave the store untouched.
+`npm test` runs 26 tests, including the graders of the evals, a real MCP client over stdio, the HTTP target against a local server, version conflicts, and checks that a refusal, a dry run and an invalid template leave the store untouched.
 
 ## License
 

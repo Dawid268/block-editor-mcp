@@ -68,7 +68,7 @@ export const TOOLS: Tool[] = [
   },
   {
     name: 'apply_template',
-    description: 'CHANGES a store: replaces all pages of a TEST store with the template. Validates first and changes nothing if the template is not valid. Refuses every store outside the allowed list, and stops if someone else changed the store in the meantime. Use `dryRun` to check without writing.',
+    description: 'CHANGES a store, so use it only when the user asks for that. Replaces all pages of a TEST store with the template. Validates first and changes nothing if the template is not valid. Refuses every store outside the allowed list, and stops if someone else changed the store in the meantime. Use `dryRun` to check without writing.',
     shape: {
       template: z.string().describe('Template id from list_templates.'),
       store: z.string().describe('Slug of a test store, for example "test-zine".'),
